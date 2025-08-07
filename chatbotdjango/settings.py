@@ -136,11 +136,11 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 cloudinary.config( 
     cloud_name = "dcdmgcdld", 
     api_key = "422287576196686", 
-    api_secret = "wrx4vHFTVqVTjht8rXXgQLnBblg", 
+    api_secret = "tu clave secreta", 
 )
 
 # settings.py
-GROQ_API_KEY = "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"
+GROQ_API_KEY = "tu clave secreta de GROQ"
 
 
 LOGGING = {
