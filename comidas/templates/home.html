@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% load static %}
+<div class="position-relative text-center text-white" style="height: 50vh; background-image: url('{% static 'img/PORTADA1.jpg' %}'); background-size: cover; background-position: center;">
+    <div class="position-absolute top-0 start-0 w-100 h-100" style="background-color: rgba(0, 0, 0, 0.5);"></div>
+    <div class="position-relative z-1 d-flex flex-column justify-content-center align-items-center h-100">
+        <h1 class="display-4 fw-bold">Mesa Ecuatoriana</h1>
+        <p class="lead">El calor de la cultura en una olla</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <h2 class="text-center mb-4">Bienvenido a Mesa Ecuatoriana</h2>
+    <p class="text-center">
+        En Mesa Ecuatoriana, nos especializamos en ofrecer una experiencia culinaria única que celebra la rica herencia gastronómica de Ecuador.
+        Nuestro compromiso es brindarte los sabores auténticos de nuestra tierra, utilizando ingredientes frescos y de alta calidad.
+        Desde ceviches frescos hasta locros reconfortantes, cada plato es una obra maestra que refleja la diversidad y riqueza de nuestra cultura.
+        Nos enorgullece ofrecer un servicio excepcional y un ambiente acogedor donde cada cliente se sienta como en casa.
+    </p>
+    <p class="text-center">
+        Explora nuestro menú y descubre una variedad de platos que te transportarán a los sabores de Ecuador. 
+        Ya sea que estés buscando una comida rápida o una cena especial, en Mesa Ecuatoriana tenemos algo para todos.
+        Únete a nosotros y disfruta de una experiencia culinaria inolvidable que celebra la esencia de nuestra tierra.
+    </p>
+
+    <div class="row mt-5">
+        <!-- Tarjeta de comidas -->
+        <div class="col">
+            <div class="card shadow-sm">
+                <div class="overflow-hidden" style="height: 300px;">
+                    <img src="{% static 'img/InfoIndex.jpg' %}" class="card-img-top" style="object-fit: cover; height: 100%; width: 100%;" alt="Comidas">
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Comidas</h5>
+                    <p class="card-text">
+                        Descubre nuestra amplia gama de platos, desde ceviches frescos hasta locros reconfortantes.
+                        Cada bocado es una celebración de la rica herencia culinaria de Ecuador.
+                    </p>
+                    <a href="{% url 'comidas' %}" class="btn btn-primary">Ver más</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid py-5 text-white" style="background-color: rgb(0, 0, 0);">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="text-center mb-4">¿Quiénes somos?</h2>
+            <p class="text-center">
+                En Mesa ecuatoriana preparamos los mejores platos de nuestro maravilloso pais, con varias sedes en diferentes paises del mundo dejando en alto el nombre de nuestra tierra. Nuestra pasión por las comidas y nuestro compromiso con la excelencia nos han convertido en uno de los mejores restaurantes.
+                Creemos que cada cliente merece un servicio de calidad y balanceado, y es por eso que trabajamos incansablemente para superar tus expectativas.
+            </p>
+            <p class="text-center">
+                Nuestro equipo está formado por chefs expertos y apasionados que utilizan ingredientes frescos y auténticos para crear platos que no solo son deliciosos, sino también una celebración de la rica herencia culinaria de Ecuador. Desde ceviches frescos hasta locros reconfortantes, cada bocado es una experiencia única.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

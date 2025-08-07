@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mesa Ecuatoriana</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css">
+</head>
+<body>
+    
+    <nav class="navbar" style="background-color: #fde400a2;">
+        <div class="container-fluid">
+            <a href="/" class="navbar-brand">Mesa Ecuatoriana</a>
+            <form class="d-flex" role="search">
+            </form>
+        </div>
+    </nav>
+
+    {% block content %}
+    {% endblock %}
+
+    <style>
+        #chatbot-toggle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #0d6efd;
+            color: white;
+            font-size: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        #chatbot-container .card {
+            width: 100%;
+            max-width: 320px;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #chatbot-container {
+            display: none;
+            z-index: 1050;
+        }
+
+        @media (max-width: 576px) {
+            #chatbot-container .card {
+                max-width: 100vw;
+                height: 100vh;
+                border-radius: 0;
+            }
+
+            #chatbot-toggle {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+        }
+
+        #chat-messages span {
+            word-break: break-word;
+            white-space: normal;
+            max-width: 100%;
+            display: inline-block;
+        }
+    </style>
+
+    <div class="position-fixed bottom-0 start-0 m-3" style="z-index: 1040;">
+        <div id="chatbot-toggle">
+            🤖
+        </div>
+    </div>
+
+    <div id="chatbot-container" class="position-fixed bottom-0 start-0 m-3">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <span>Asistente Virtual</span>
+                <button class="btn-close btn-close-white btn-sm" id="close-chat" aria-label="Cerrar"></button>
+            </div>
+            <div class="card-body" id="chat-messages" style="overflow-y: auto; flex-grow: 1;">
+                <div class="text-muted mb-2"><span class='badge bg-light text-dark'>Asistente: Hola, ¿en qué puedo ayudarte?</span></div>
+            </div>
+            <div class="card-footer">
+                <div class="input-group">
+                    <input id="chat-input" type="text" class="form-control" placeholder="Escribe tu pregunta...">
+                    <button id="send-btn" class="btn btn-primary">Enviar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.getElementById("chatbot-toggle").addEventListener("click", function () {
+        const chatbot = document.getElementById("chatbot-container");
+        chatbot.style.display = chatbot.style.display === "block" ? "none" : "block";
+    });
+
+    document.getElementById("close-chat").addEventListener("click", function () {
+        document.getElementById("chatbot-container").style.display = "none";
+    });
+
+    document.getElementById("send-btn").addEventListener("click", async function () {
+        const input = document.getElementById("chat-input");
+        const message = input.value.trim();
+        if (!message) return;
+
+        const chatBox = document.getElementById("chat-messages");
+        
+        chatBox.innerHTML += `<div class="text-end mb-2"><span class="badge bg-primary">Tú: ${message}</span></div>`;
+        
+        const thinkingDiv = document.createElement("div");
+        thinkingDiv.id = "thinking-message";
+        thinkingDiv.className = "text-muted mb-2";
+        thinkingDiv.innerHTML = "<span class='badge bg-secondary'>Asistente: Pensando...</span>";
+        chatBox.appendChild(thinkingDiv);
+        
+        input.value = "";
+        input.disabled = true;
+        
+        try {
+            const response = await fetch("/chatbot/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ question: message })
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const data = await response.json();
+            
+            const thinkingElement = document.getElementById("thinking-message");
+            if (thinkingElement) {
+                thinkingElement.remove();
+            }
+            
+            if (data.error) {
+                chatBox.innerHTML += `<div class="mb-2"><span class='badge bg-danger'>Error: ${data.error}</span></div>`;
+            } else {
+                chatBox.innerHTML += `<div class="mb-2"><span class='badge bg-success'>Asistente: ${data.answer}</span></div>`;
+            }
+        } catch (error) {
+            console.error("Error en la solicitud:", error);
+            
+            // Remover el "Pensando..."
+            const thinkingElement = document.getElementById("thinking-message");
+            if (thinkingElement) {
+                thinkingElement.remove();
+            }
+            
+            chatBox.innerHTML += `<div class="mb-2"><span class='badge bg-danger'>Error de conexión. Detalles en consola.</span></div>`;
+        } finally {
+            input.disabled = false;
+            chatBox.scrollTop = chatBox.scrollHeight;
+            input.focus();
+        }
+    });
+    </script>
+
+</body>
+</html>
